@@ -41,10 +41,19 @@ jobs:
         with:
           path: dist/netonapi-frontend
 
+      - name: Checkout front-workspace pages
+        uses: actions/checkout@v4
+        with:
+          repository: neton-application/neton-application-front-workspace
+          ref: b368bd70e699b7eb2d768bdb90a9fc515a5b13e4
+          token: ${{ env.NETON_CI_TOKEN }}
+          path: Neton/neton-application-front-workspace
+
       - name: Checkout front-infra pages
         uses: actions/checkout@v4
         with:
           repository: neton-application/neton-application-front-infra
+          ref: e0892d0d04bd453cf3208ac8fdd5699877d0236e
           token: ${{ env.NETON_CI_TOKEN }}
           path: Neton/neton-application-front-infra
 
@@ -52,6 +61,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: neton-application/neton-application-front-account
+          ref: 99952b7c0734a811aadd7dec19862dfef98f9829
           token: ${{ env.NETON_CI_TOKEN }}
           path: Neton/neton-application-front-account
 
@@ -59,27 +69,31 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: neton-application/neton-application-front-member
+          ref: 1e97426e4700e19dda9695fa709eb2adc8c12e97
           token: ${{ env.NETON_CI_TOKEN }}
           path: Neton/neton-application-front-member
 
-      - name: Checkout front-payment pages
+      - name: Checkout front-finance pages
         uses: actions/checkout@v4
         with:
-          repository: neton-application/neton-application-front-payment
+          repository: neton-application/neton-application-front-finance
+          ref: a34af835ae03bf5e16d7363fcf62b6f06cae1182
           token: ${{ env.NETON_CI_TOKEN }}
-          path: Neton/neton-application-front-payment
+          path: Neton/neton-application-front-finance
 
-      - name: Checkout front-platform pages
+      - name: Checkout shared front packages
         uses: actions/checkout@v4
         with:
-          repository: neton-application/neton-application-front-platform
+          repository: neton-application/neton-application-front
+          ref: 175b81a8a75fd41c72a68a131c2bfd2af7fa82ec
           token: ${{ env.NETON_CI_TOKEN }}
-          path: Neton/neton-application-front-platform
+          path: Neton/neton-application-front
 
       - name: Checkout front-system pages
         uses: actions/checkout@v4
         with:
           repository: neton-application/neton-application-front-system
+          ref: a9c72e85794b8cd3e60c0cbc0a607ce5026abd42
           token: ${{ env.NETON_CI_TOKEN }}
           path: Neton/neton-application-front-system
 
@@ -87,7 +101,7 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 11
+          version: 11.25.0
 
       - name: Set up Node
         uses: actions/setup-node@v4

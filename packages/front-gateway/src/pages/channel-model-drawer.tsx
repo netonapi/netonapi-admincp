@@ -11,6 +11,7 @@ interface ChannelModel {
   model: string;
   costDiscount?: string | null;
   enabled: boolean;
+  capabilities?: string | null;
 }
 
 function ModelRow({ channelId, row, editable, onSave }: {
@@ -20,9 +21,10 @@ function ModelRow({ channelId, row, editable, onSave }: {
   const describeError = useDescribeError("gateway");
   const [discount, setDiscount] = React.useState(row.costDiscount ?? "");
   const [enabled, setEnabled] = React.useState(row.enabled);
+  const [caps, setCaps] = React.useState(row.capabilities ?? "");
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const changed = discount.trim() !== (row.costDiscount ?? "") || enabled !== row.enabled;
+  const changed = caps.trim() !== (row.capabilities ?? "") || discount.trim() !== (row.costDiscount ?? "") || enabled !== row.enabled;
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
@@ -30,7 +32,7 @@ function ModelRow({ channelId, row, editable, onSave }: {
     setError(null);
     try {
       await apiWrite("/admin/gateway/channel/model-config", "PUT", {
-        channelId, model: row.model, costDiscount: discount.trim() || null, enabled,
+        channelId, model: row.model, costDiscount: discount.trim() || null, enabled, capabilities: caps.trim(),
       });
       onSave();
     } catch (cause) {
@@ -49,6 +51,10 @@ function ModelRow({ channelId, row, editable, onSave }: {
             disabled={!editable || saving} onChange={(e) => setDiscount(e.target.value)} />
         </Field>
       </div>
+      <Field label={t("channel.field.modelCapabilities")}>
+        <Input value={caps} placeholder="chat,thinking,cache" disabled={!editable || saving}
+          onChange={(e) => setCaps(e.target.value)} />
+      </Field>
       <label className="flex items-center gap-2 py-2 text-sm">
         <input type="checkbox" checked={enabled} disabled={!editable || saving || (!enabled && !discount.trim())}
           onChange={(e) => setEnabled(e.target.checked)} />
@@ -84,7 +90,7 @@ export function ChannelModelDrawer({ channel, onClose, onSave }: {
       {query.isPending && <p role="status" className="text-sm">{t("channel.models.loading")}</p>}
       {query.data && !rows.length && <p className="text-sm text-[var(--muted-foreground)]">{t("channel.models.empty")}</p>}
       <div className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
-        {rows.map((row) => <ModelRow key={JSON.stringify([row.model, row.costDiscount, row.enabled])}
+        {rows.map((row) => <ModelRow key={JSON.stringify([row.model, row.costDiscount, row.enabled, row.capabilities])}
           channelId={channel.id} row={row} editable={editable} onSave={() => { void query.refetch(); onSave(); }} />)}
       </div>
     </div>

@@ -13,5 +13,5 @@ export default [
   "@neton/application-front-infra",
   "@neton/application-front-account",
   "@neton/application-front-member",
-  "@neton/application-front-payment",
+  "@neton/application-front-finance",
 ];

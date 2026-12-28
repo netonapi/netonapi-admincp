@@ -1,6 +1,6 @@
 {
   "name": "@neton/application-front-shell",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "predev": "tsx ../../scripts/generate-registry.mts",
@@ -17,14 +17,14 @@
     "@neton/application-front-infra": "file:../../../../Neton/neton-application-front-infra",
     "@neton/application-front-kit": "file:../../../../Neton/neton-application-front/packages/front-kit",
     "@neton/application-front-member": "file:../../../../Neton/neton-application-front-member",
-    "@neton/application-front-payment": "file:../../../../Neton/neton-application-front-payment",
+    "@neton/application-front-finance": "file:../../../../Neton/neton-application-front-finance",
     "@neton/application-front-resource": "file:../../../../Neton/neton-application-front/packages/front-resource",
     "@neton/application-front-runtime": "file:../../../../Neton/neton-application-front/packages/front-runtime",
     "@neton/application-front-system": "file:../../../../Neton/neton-application-front-system",
-    "@neton/application-front-workspace": "file:../../../../Neton/neton-application-front/packages/front-workspace",
+    "@neton/application-front-workspace": "file:../../../../Neton/neton-application-front-workspace",
     "@tanstack/react-query": "^5.104.2",
     "lucide-react": "^1.57.0",
-    "next": "^16.4.3",
+    "next": "^16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

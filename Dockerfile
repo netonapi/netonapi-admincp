@@ -13,7 +13,7 @@
 # 未做 `output: "standalone"`：standalone 的文件追踪对 pnpm `file:` 硬链接依赖偶有遗漏，
 # 在实机验证前先用完整安装跑 `next start`——镜像大一些，但失败面最小。
 FROM node:24-alpine
-RUN corepack enable && corepack prepare pnpm@11.20.0 --activate
+RUN corepack enable && corepack prepare pnpm@11.25.0 --activate
 ENV NEXT_TELEMETRY_DISABLED=1
 # 注意：不要在 install/build 前设 NODE_ENV=production，否则 pnpm 会跳过构建必需的 devDependencies。
 
@@ -26,8 +26,8 @@ COPY Neton/neton-application-front/packages/front-resource/package.json  /src/Ne
 COPY Neton/neton-application-front/packages/front-resource/src           /src/Neton/neton-application-front/packages/front-resource/src
 COPY Neton/neton-application-front/packages/front-runtime/package.json   /src/Neton/neton-application-front/packages/front-runtime/package.json
 COPY Neton/neton-application-front/packages/front-runtime/src            /src/Neton/neton-application-front/packages/front-runtime/src
-COPY Neton/neton-application-front/packages/front-workspace/package.json /src/Neton/neton-application-front/packages/front-workspace/package.json
-COPY Neton/neton-application-front/packages/front-workspace/src          /src/Neton/neton-application-front/packages/front-workspace/src
+COPY Neton/neton-application-front-workspace/package.json /src/Neton/neton-application-front-workspace/package.json
+COPY Neton/neton-application-front-workspace/src          /src/Neton/neton-application-front-workspace/src
 
 # ── canonical 管理台模块（gateway 在本仓 packages/front-gateway，见下方）──
 COPY Neton/neton-application-front-infra/package.json    /src/Neton/neton-application-front-infra/package.json
@@ -39,12 +39,9 @@ COPY Neton/neton-application-front-account/src           /src/Neton/neton-applic
 COPY Neton/neton-application-front-member/package.json   /src/Neton/neton-application-front-member/package.json
 COPY Neton/neton-application-front-member/tsconfig.json  /src/Neton/neton-application-front-member/tsconfig.json
 COPY Neton/neton-application-front-member/src            /src/Neton/neton-application-front-member/src
-COPY Neton/neton-application-front-payment/package.json  /src/Neton/neton-application-front-payment/package.json
-COPY Neton/neton-application-front-payment/tsconfig.json /src/Neton/neton-application-front-payment/tsconfig.json
-COPY Neton/neton-application-front-payment/src           /src/Neton/neton-application-front-payment/src
-COPY Neton/neton-application-front-platform/package.json  /src/Neton/neton-application-front-platform/package.json
-COPY Neton/neton-application-front-platform/tsconfig.json /src/Neton/neton-application-front-platform/tsconfig.json
-COPY Neton/neton-application-front-platform/src           /src/Neton/neton-application-front-platform/src
+COPY Neton/neton-application-front-finance/package.json  /src/Neton/neton-application-front-finance/package.json
+COPY Neton/neton-application-front-finance/tsconfig.json /src/Neton/neton-application-front-finance/tsconfig.json
+COPY Neton/neton-application-front-finance/src           /src/Neton/neton-application-front-finance/src
 COPY Neton/neton-application-front-system/package.json   /src/Neton/neton-application-front-system/package.json
 COPY Neton/neton-application-front-system/tsconfig.json  /src/Neton/neton-application-front-system/tsconfig.json
 COPY Neton/neton-application-front-system/src            /src/Neton/neton-application-front-system/src

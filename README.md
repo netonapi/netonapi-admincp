@@ -34,7 +34,7 @@ NetonAPI 运营侧前端（仓库 [`netonapi/netonapi-admincp`](https://github.c
 `scripts/generate-registry.mts` 据此生成 `src/generated/` 下的页面注册表：
 
 ```
-@neton/application-front-{system,gateway,infra,account,member,payment}
+@neton/application-front-{system,gateway,infra,account,member,finance}
 ```
 
 其中 `front-gateway`（NetonAPI 的运营页面）是本产品独有的，就在本仓 `packages/front-gateway`，以 `workspace:*` 引入；
@@ -44,8 +44,9 @@ NetonAPI 运营侧前端（仓库 [`netonapi/netonapi-admincp`](https://github.c
 ```
 projects/
 ├── Neton/
-│   ├── neton-application-front/           # 底座包：kit / resource / runtime / contract / workspace
-│   └── neton-application-front-{system,infra,account,member,payment}/
+│   ├── neton-application-front/           # 底座包：kit / resource / runtime / contract
+│   ├── neton-application-front-workspace/
+│   └── neton-application-front-{system,infra,account,member,finance}/
 └── <workspace>/
     ├── netonapi-backend/   # 后端
     └── netonapi-frontend/  # ← 本仓
