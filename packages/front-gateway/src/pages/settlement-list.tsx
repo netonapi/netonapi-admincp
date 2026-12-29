@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { Metering } from "./metering";
 import { MediaCenter } from "./media-center";
 import { apiFetch, apiWrite } from "@neton/application-front-runtime/client";
 import {
@@ -161,6 +162,7 @@ export default function Page() {
         </fieldset>
       )}
       <DataTable columns={columns} rows={rows} loading={loading} rowKey={(r) => r.settlementId} />
+      <Metering />
       <MediaCenter />
     </div>
   );
